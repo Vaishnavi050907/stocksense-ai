@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta
+      name="description"
+      content="A transparent, beginner-friendly stock research dashboard for Indian investors."
+    />
+    <title>Artha — Research, not rumours.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen">
+      <div class="auth-shell">
+        <div class="auth-brand-row">
+          <a class="brand auth-brand" href="#" aria-label="Artha home">
+            <span class="brand-mark" aria-hidden="true">a.</span>
+            <span class="brand-name">artha<span class="brand-period">.</span></span>
+          </a>
+          <span class="auth-demo-tag"><i></i> DEMO PREVIEW</span>
+        </div>
+        <div class="auth-layout">
+          <div class="auth-story">
+            <span class="auth-kicker"><span>✳</span> RESEARCH, NOT RUMOURS.</span>
+            <h1>Make sense of the market.<br /><span>At your own pace.</span></h1>
+            <p>Clear, beginner-friendly stock research starts with asking better questions—not following the crowd.</p>
+            <div class="auth-proof">
+              <span class="proof-icon">◎</span>
+              <span><strong>Evidence before opinions</strong><small>Learn to look for original sources and understand risk.</small></span>
+            </div>
+            <div class="auth-orbit orbit-one"></div>
+            <div class="auth-orbit orbit-two"></div>
+            <div class="auth-orbit orbit-three"></div>
+          </div>
+
+          <div class="auth-card">
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Log in</button>
+              <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
+            </div>
+            <div class="auth-heading">
+              <h2 id="auth-title">Welcome back</h2>
+              <p id="auth-subtitle">Log in to continue your research.</p>
+            </div>
+            <button class="google-button" id="google-auth" type="button">
+              <span class="google-g" aria-hidden="true">G</span>
+              <span id="google-label">Continue with Google</span>
+            </button>
+            <div class="auth-divider"><span>or continue with email</span></div>
+            <form id="auth-form">
+              <label class="auth-field" id="username-field" hidden>
+                <span>Username</span>
+                <input id="auth-username" name="username" type="text" placeholder="How should we call you?" autocomplete="username" minlength="2" />
+              </label>
+              <label class="auth-field">
+                <span>Email address</span>
+                <input id="auth-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              </label>
+              <label class="auth-field">
+                <span>Password</span>
+                <span class="password-input">
+                  <input id="auth-password" name="password" type="password" aria-label="Password" placeholder="At least 8 characters" autocomplete="current-password" minlength="8" required />
+                  <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">Show</button>
+                </span>
+              </label>
+              <label class="auth-field" id="confirm-field" hidden>
+                <span>Confirm password</span>
+                <input id="auth-confirm" name="confirm-password" type="password" placeholder="Enter your password again" autocomplete="new-password" />
+              </label>
+              <div class="auth-options" id="login-options">
+                <button class="forgot-button" id="forgot-password" type="button">Forgot password?</button>
+              </div>
+              <button class="auth-submit" id="auth-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+              <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <p class="auth-terms">When configured, sign-in is handled by Firebase Authentication. Artha is for learning and does not provide investment advice.</p>
+            <p class="auth-setup-hint">App owner? <a href="FIREBASE_SETUP.md">Set up Google and email authentication</a></p>
+          </div>
+        </div>
+        <div class="auth-footer">
+          <span>© Artha · Research, not rumours.</span>
+          <button id="demo-preview" type="button">Explore the demo dashboard <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Artha home">
+        <span class="brand-mark" aria-hidden="true">a.</span>
+        <span class="brand-name">artha<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="workspace-label" data-i18n="workspace">YOUR WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview">
+          <span class="nav-icon">◫</span><span data-i18n="overview">Overview</span>
+        </button>
+        <button class="nav-link" data-view="research">
+          <span class="nav-icon">⌕</span><span data-i18n="research">Stock research</span>
+        </button>
+        <button class="nav-link" data-view="portfolio">
+          <span class="nav-icon">◷</span><span data-i18n="portfolio">Portfolio lab</span>
+        </button>
+        <button class="nav-link" data-view="news">
+          <span class="nav-icon">▤</span><span data-i18n="news">News &amp; filings</span>
+          <span class="nav-count">3</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label watchlist-heading">
+        <span data-i18n="watchlist">YOUR WATCHLIST</span>
+        <button class="icon-button add-watch" aria-label="Add selected stock to watchlist">+</button>
+      </div>
+      <div class="watchlist" id="watchlist"></div>
+
+      <div class="sidebar-bottom">
+        <div class="safety-card">
+          <span class="safety-icon">✳</span>
+          <p data-i18n="safetyNote">Research to learn. Not a recommendation to buy or sell.</p>
+        </div>
+        <button class="profile-button">
+          <span class="avatar">A</span>
+          <span class="profile-copy"><strong id="profile-name">Artha learner</strong><small id="profile-provider">Beginner mode</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span data-i18n="workspace">YOUR WORKSPACE</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="demo-indicator"><i></i><span data-i18n="demoMode">DEMO MODE</span></span>
+          <button class="sign-out-link" id="sign-out" type="button" hidden>Sign out</button>
+          <button class="language-toggle" id="language-toggle" aria-label="Switch language">हि <span>/</span> EN</button>
+          <button class="help-button" aria-label="Help">?</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="dailyBrief">YOUR MARKET BRIEF</span></div>
+            <h1><span data-i18n="goodMorning">Good morning, investor</span><span class="wave">✳</span></h1>
+            <p class="welcome-copy" data-i18n="welcomeCopy">A little context goes a long way. Here’s your research, minus the noise.</p>
+          </div>
+          <div class="date-pill"><span>◷</span> <span id="current-date"></span></div>
+        </section>
+
+        <section class="market-strip" aria-label="Market indices">
+          <div class="market-intro"><span class="market-live-dot"></span><span data-i18n="marketPulse">MARKET PULSE</span></div>
+          <div class="market-item"><span class="market-name">NIFTY 50</span><strong>24,328.50</strong><span class="market-change positive">+0.42%</span></div>
+          <div class="market-item"><span class="market-name">SENSEX</span><strong>80,501.25</strong><span class="market-change positive">+0.38%</span></div>
+          <div class="market-item"><span class="market-name">BANK NIFTY</span><strong>52,184.20</strong><span class="market-change negative">−0.16%</span></div>
+          <div class="market-disclaimer" data-i18n="sampleData">Illustrative sample · not live</div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel stock-panel" id="stock-research">
+            <div class="panel-heading stock-heading">
+              <div>
+                <div class="section-kicker" data-i18n="stockSpotlight">STOCK SPOTLIGHT</div>
+                <div class="stock-title-line">
+                  <div class="company-monogram" id="company-monogram">T</div>
+                  <div><h2 id="company-name">Tata Motors</h2><span class="company-meta" id="company-meta">TATAMOTORS · NSE</span></div>
+                  <button class="star-button" id="stock-star" aria-label="Add to watchlist">☆</button>
+                </div>
+              </div>
+              <label class="search-wrap">
+                <span>⌕</span>
+                <input id="stock-search" type="search" placeholder="Search a company..." autocomplete="off" aria-label="Search a company" />
+                <kbd>/</kbd>
+                <div class="search-results" id="search-results"></div>
+              </label>
+            </div>
+
+            <div class="stock-price-row">
+              <div><span class="stock-price" id="stock-price">₹ 945.60</span><span class="price-change positive" id="price-change">+1.24% <span data-i18n="today">today</span></span></div>
+              <span class="as-of" data-i18n="demoQuote">DEMO QUOTE · NOT LIVE</span>
+            </div>
+
+            <div class="chart-toolbar">
+              <div class="chart-legend"><span></span><span data-i18n="priceHistory">Illustrative price history</span></div>
+              <div class="range-tabs" role="group" aria-label="Chart time range">
+                <button class="range-button active" data-range="1D">1D</button>
+                <button class="range-button" data-range="1W">1W</button>
+                <button class="range-button" data-range="1M">1M</button>
+                <button class="range-button" data-range="1Y">1Y</button>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-wrap" aria-label="Illustrative stock price chart"></div>
+
+            <div class="fundamental-row" id="fundamental-row"></div>
+            <div class="panel-footnote"><span>ⓘ</span><span data-i18n="demoDisclaimer">Demo figures for interface preview only. Check NSE and company filings for current, verified information.</span></div>
+          </section>
+
+          <section class="panel signal-panel">
+            <div class="panel-heading">
+              <div><div class="section-kicker" data-i18n="researchSnapshot">RESEARCH SNAPSHOT</div><h2 data-i18n="manyAngles">More than one angle.</h2></div>
+              <button class="subtle-menu" aria-label="More options">···</button>
+            </div>
+            <p class="signal-intro" data-i18n="snapshotIntro">A balanced starting point—not a buy or sell signal.</p>
+            <div class="signal-meter">
+              <div class="meter-copy"><span data-i18n="fundamentalHealth">Fundamental health</span><strong id="health-score">72<span>/100</span></strong></div>
+              <div class="meter-track"><span id="health-meter"></span></div>
+              <div class="meter-labels"><span data-i18n="needsAttention">Needs attention</span><span data-i18n="looksSteady">Looks steady</span></div>
+            </div>
+            <div class="perspective-list">
+              <div class="perspective"><span class="perspective-icon mint">↗</span><span class="perspective-copy"><strong data-i18n="businessQuality">Business quality</strong><small id="quality-summary">Established brand; watch margins</small></span><span class="perspective-score" id="quality-score">74</span></div>
+              <div class="perspective"><span class="perspective-icon lavender">▤</span><span class="perspective-copy"><strong data-i18n="financialStrength">Financial strength</strong><small id="financial-summary">Debt and cash flow need context</small></span><span class="perspective-score" id="financial-score">68</span></div>
+              <div class="perspective"><span class="perspective-icon peach">⌁</span><span class="perspective-copy"><strong data-i18n="marketRisks">Market &amp; risks</strong><small id="risk-summary">Cyclical demand can move quickly</small></span><span class="perspective-score" id="risk-score">55</span></div>
+            </div>
+            <div class="signal-footnote"><span class="footnote-shield">⬡</span><span data-i18n="scoresNote">Scores are illustrative demo data, not predictions. No AI claim is verified in this preview.</span></div>
+          </section>
+
+          <section class="panel portfolio-panel" id="portfolio-lab">
+            <div class="panel-heading">
+              <div><div class="section-kicker" data-i18n="portfolioLab">PORTFOLIO LAB</div><h2 data-i18n="whatIf">What if markets wobble?</h2></div>
+              <span class="lab-badge"><span>✳</span> <span data-i18n="learningTool">LEARNING TOOL</span></span>
+            </div>
+            <p class="portfolio-copy" data-i18n="portfolioCopy">Explore how a hypothetical portfolio might react to a market dip. No real money involved.</p>
+            <div class="portfolio-controls">
+              <label for="portfolio-amount" data-i18n="hypotheticalAmount">Hypothetical portfolio</label>
+              <div class="amount-wrap"><span>₹</span><input id="portfolio-amount" type="number" value="100000" min="1000" max="10000000" step="1000" aria-label="Hypothetical portfolio amount" /><span class="amount-suffix">INR</span></div>
+            </div>
+            <div class="slider-label"><label for="market-drop" data-i18n="marketDrop">Market dip scenario</label><strong id="drop-value">−10%</strong></div>
+            <input id="market-drop" class="risk-slider" type="range" min="5" max="30" value="10" aria-label="Market dip scenario" />
+            <div class="slider-endpoints"><span>−5%</span><span>−30%</span></div>
+            <div class="scenario-result"><div><span data-i18n="hypotheticalImpact">Illustrative portfolio impact</span><small data-i18n="notPrediction">A simple scenario, not a prediction</small></div><strong id="impact-value">−₹10,000</strong></div>
+            <div class="portfolio-footnote"><span>ⓘ</span><span data-i18n="scenarioNote">Assumes your portfolio moves exactly with the selected market dip. Real outcomes vary.</span></div>
+          </section>
+
+          <section class="panel news-panel" id="news-filings">
+            <div class="panel-heading news-heading">
+              <div><div class="section-kicker" data-i18n="verifiedReading">READ BEYOND THE HEADLINE</div><h2 data-i18n="newsAndFilings">News &amp; filings</h2></div>
+              <button class="text-link" data-i18n="viewAll">View all <span>↗</span></button>
+            </div>
+            <div class="news-list">
+              <article class="news-item">
+                <div class="news-type official"><span>◎</span> <span data-i18n="officialSource">OFFICIAL SOURCE</span></div>
+                <h3 data-i18n="nseFiling">Company announcements &amp; filings</h3>
+                <a class="news-meta" href="https://www.nseindia.com/companies-listing/corporate-filings-announcements" target="_blank" rel="noopener noreferrer"><span>NSE · nseindia.com</span><span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="news-item">
+                <div class="news-type official"><span>◎</span> <span data-i18n="officialSource">OFFICIAL SOURCE</span></div>
+                <h3 data-i18n="rbiUpdates">Monetary policy &amp; RBI updates</h3>
+                <a class="news-meta" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer"><span>RBI · rbi.org.in</span><span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="news-item">
+                <div class="news-type source-needed"><span>◇</span> <span data-i18n="sourceCheck">SOURCE CHECK</span></div>
+                <h3 data-i18n="socialPosts">Social posts and unverified claims</h3>
+                <a class="news-meta" href="https://www.nseindia.com/companies-listing/corporate-filings-announcements" target="_blank" rel="noopener noreferrer"><span data-i18n="verifyBeforeTrust">Verify against a primary source</span><span aria-hidden="true">↗</span></a>
+              </article>
+            </div>
+            <div class="news-disclaimer" data-i18n="newsDisclaimer">Source directory preview · no articles or live feeds connected.</div>
+          </section>
+        </div>
+
+        <footer class="page-footer"><span>artha<span class="brand-period">.</span> <span data-i18n="footerTag">Research, not rumours.</span></span><span data-i18n="footerDisclaimer">For learning only · Not investment advice · Verify independently</span></footer>
+      </div>
+    </main>
+    </div>
+    <script src="app.js"></script>
+    <script src="firebase-config.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script defer src="firebase-auth.js"></script>
+  </body>
+</html>
