@@ -286,7 +286,7 @@ export function LearningModule() {
 }
 
 export function SettingsModule() {
-  const health = useRemote<{ status: string; mode: string; market_data: string }>("/health");
+  const health = useRemote<{ status: string; mode: string; market_data: string }>("/api/health");
   const router = useRouter();
   const [profile, setProfile] = useState<{ full_name: string; email: string; created_at: string } | null>(null);
   const [fullName, setFullName] = useState("");

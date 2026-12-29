@@ -53,7 +53,7 @@ If `npm` or `py -3.12` is not recognized, finish installing that runtime, ensure
 
 3. Open `http://localhost:3000`. The API docs are at `http://localhost:8000/docs`. To stop either server, focus its terminal and press `Ctrl+C`.
 
-Keep `NEXT_PUBLIC_API_URL` set to `http://localhost:8000` in `frontend/.env.local` so the browser sends the session cookie to the same host as the app. Opening the root `index.html` directly runs the older static prototype, not the full-stack app.
+Set `BACKEND_API_URL=http://localhost:8000` in `frontend/.env.local`. Browser API calls stay on the Next.js origin and the App Router proxy forwards them to FastAPI, including the session cookie. Opening the root `index.html` directly runs the older static prototype, not the full-stack app.
 
 ## Authentication
 
@@ -105,7 +105,7 @@ Deployment configuration is prepared for Vercel (frontend) and Render (FastAPI).
 
 - Import the GitHub repository and set **Root Directory** to `frontend`.
 - Keep the detected Next.js framework, build command `npm run build`, and default `.next` output.
-- Set the server-only `BACKEND_API_URL` for the Production environment to the Render service origin, with no trailing slash. The Next.js rewrite proxies `/api/*` and `/health` under the website origin; this keeps browser session cookies first-party.
+- Set the server-only `BACKEND_API_URL` for the Production environment to the Render service origin, with no trailing slash (for example, `https://your-service.onrender.com`). The Next.js App Router proxy forwards same-origin `/api/*` requests to FastAPI and preserves session cookies. `/api/health` is forwarded to the backend `/health` endpoint.
 - Leave `NEXT_PUBLIC_API_URL` unset in Vercel. It remains `http://localhost:8000` only in the local `frontend/.env.local` example.
 - Add the `NEXT_PUBLIC_FIREBASE_*` values only if Google sign-in is enabled.
 
